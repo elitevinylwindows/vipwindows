@@ -419,6 +419,9 @@
                     <a href="#" id="qhEditBtn" class="btn btn-sm btn-outline-primary">
                         <i class="bi bi-pencil me-1"></i>Edit
                     </a>
+                    <a href="#" id="qhTransmitBtn" class="btn btn-sm btn-outline-warning" style="display:none" title="Send to Manufacturer">
+                        <i class="bi bi-box-arrow-right me-1"></i>Transmit
+                    </a>
                     <button class="btn btn-sm btn-outline-success" id="qhSendBtn">
                         <i class="bi bi-send me-1"></i>Send
                     </button>
@@ -530,6 +533,16 @@
             document.getElementById('qhSub').textContent = data.quote.billing_name || data.quote.customer_number || 'No customer';
             document.getElementById('qhActions').style.display = 'flex';
             document.getElementById('qhEditBtn').href = `/admin/quotes/${id}/edit`;
+
+            // Show/hide Transmit button based on quote status
+            const transmitBtn = document.getElementById('qhTransmitBtn');
+            const qStatus = data.quote.status;
+            if (['confirmed', 'sent', 'approved'].includes(qStatus) && qStatus !== 'transmitted') {
+                transmitBtn.href = `/admin/quotes/${id}/transmit`;
+                transmitBtn.style.display = '';
+            } else {
+                transmitBtn.style.display = 'none';
+            }
         })
         .catch(err => {
             loader.classList.remove('show');

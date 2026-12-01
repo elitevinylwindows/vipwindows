@@ -205,6 +205,14 @@
             </a>
             --}}
 
+            <div class="nav-label mt-3">Manufacturing</div>
+            <a href="{{ route('admin.manufacturers.index') }}" class="{{ request()->routeIs('admin.manufacturers.*') ? 'active' : '' }}">
+                <i class="bi bi-building-gear"></i> Manufacturers
+            </a>
+            <a href="{{ route('admin.manufacturers.orders') }}" class="{{ request()->routeIs('admin.manufacturers.orders*') ? 'active' : '' }}">
+                <i class="bi bi-box-arrow-right"></i> Manufacturing Orders
+            </a>
+
             <div class="nav-label mt-3">{{ __('admin.system') }}</div>
             <a href="{{ route('admin.settings.index') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
                 <i class="bi bi-gear"></i> {{ __('admin.settings') }}

@@ -29,6 +29,11 @@ class VipQuote extends Model
         return $this->belongsTo(VipUser::class, 'installer_id');
     }
 
+    public function manufacturingOrder()
+    {
+        return $this->hasOne(ManufacturingOrder::class, 'quote_id');
+    }
+
     public function scopeEnteredBy($query, string $name)
     {
         return $query->where('entered_by', $name);

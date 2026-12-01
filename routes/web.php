@@ -56,6 +56,8 @@ use App\Http\Controllers\Admin\EmailTemplateController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\VipMasterController;
+use App\Http\Controllers\Admin\ManufacturerController;
+use App\Http\Controllers\Admin\QuoteTransmissionController;
 use App\Http\Controllers\TechMeasureController;
 use App\Http\Controllers\CrewController;
 use App\Http\Controllers\PublicBookingController;
@@ -421,6 +423,21 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::post('/vip-master/{category}/{id}/toggle', [VipMasterController::class, 'toggle'])->name('vip-master.toggle');
     Route::delete('/vip-master/{category}/{id}', [VipMasterController::class, 'destroy'])->name('vip-master.destroy');
     Route::post('/vip-master/{category}/reorder', [VipMasterController::class, 'reorder'])->name('vip-master.reorder');
+
+    // ── Manufacturer Integration ────────────────────────────
+    Route::get('/manufacturers', [ManufacturerController::class, 'index'])->name('manufacturers.index');
+    Route::post('/manufacturers/{id}/toggle', [ManufacturerController::class, 'toggle'])->name('manufacturers.toggle');
+    Route::put('/manufacturers/{id}', [ManufacturerController::class, 'update'])->name('manufacturers.update');
+
+    // Manufacturing Orders
+    Route::get('/manufacturing-orders', [ManufacturerController::class, 'orders'])->name('manufacturers.orders');
+    Route::get('/manufacturing-orders/{id}', [ManufacturerController::class, 'orderShow'])->name('manufacturers.orders.show');
+    Route::post('/manufacturing-orders/{id}/sync', [ManufacturerController::class, 'syncStatus'])->name('manufacturers.orders.sync');
+    Route::post('/manufacturing-orders/sync-all', [ManufacturerController::class, 'syncAll'])->name('manufacturers.orders.syncAll');
+
+    // Quote Transmission (send quote to manufacturer)
+    Route::get('/quotes/{id}/transmit', [QuoteTransmissionController::class, 'create'])->name('quotes.transmit');
+    Route::post('/quotes/{id}/transmit', [QuoteTransmissionController::class, 'store'])->name('quotes.transmit.store');
 });
 
 // ─── Installer portal ────────────────────────────────────────
