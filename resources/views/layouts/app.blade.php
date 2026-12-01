@@ -135,6 +135,15 @@
             <a href="{{ route('admin.jobs.index') }}" class="{{ request()->routeIs('admin.jobs.*') ? 'active' : '' }}">
                 <i class="bi bi-tools"></i> {{ __('admin.jobs') }}
             </a>
+
+            <div class="nav-label mt-3">Sales & Manufacturing</div>
+            <a href="{{ route('admin.manufacturers.index') }}" class="{{ request()->routeIs('admin.manufacturers.index') ? 'active' : '' }}">
+                <i class="bi bi-building-gear"></i> Manufacturers
+            </a>
+            <a href="{{ route('admin.manufacturers.orders') }}" class="{{ request()->routeIs('admin.manufacturers.orders*') ? 'active' : '' }}">
+                <i class="bi bi-box-arrow-right"></i> Manufacturing Orders
+            </a>
+
             {{-- Orders and Quotes hidden for now
             <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
                 <i class="bi bi-clipboard-check"></i> {{ __('admin.orders') }}
@@ -204,14 +213,6 @@
                 <i class="bi bi-database-gear"></i> {{ __('admin.master_data') }}
             </a>
             --}}
-
-            <div class="nav-label mt-3">Manufacturing</div>
-            <a href="{{ route('admin.manufacturers.index') }}" class="{{ request()->routeIs('admin.manufacturers.*') ? 'active' : '' }}">
-                <i class="bi bi-building-gear"></i> Manufacturers
-            </a>
-            <a href="{{ route('admin.manufacturers.orders') }}" class="{{ request()->routeIs('admin.manufacturers.orders*') ? 'active' : '' }}">
-                <i class="bi bi-box-arrow-right"></i> Manufacturing Orders
-            </a>
 
             <div class="nav-label mt-3">{{ __('admin.system') }}</div>
             <a href="{{ route('admin.settings.index') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
