@@ -137,6 +137,9 @@
             </a>
 
             <div class="nav-label mt-3">Sales & Manufacturing</div>
+            <a href="{{ route('admin.sales.index') }}" class="{{ request()->routeIs('admin.sales.*') ? 'active' : '' }}">
+                <i class="bi bi-graph-up-arrow"></i> Sales Hub
+            </a>
             <a href="{{ route('admin.manufacturers.index') }}" class="{{ request()->routeIs('admin.manufacturers.index') ? 'active' : '' }}">
                 <i class="bi bi-building-gear"></i> Manufacturers
             </a>
