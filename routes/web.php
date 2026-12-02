@@ -58,6 +58,7 @@ use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\VipMasterController;
 use App\Http\Controllers\Admin\ManufacturerController;
 use App\Http\Controllers\Admin\QuoteTransmissionController;
+use App\Http\Controllers\Admin\SalesManagementController;
 use App\Http\Controllers\TechMeasureController;
 use App\Http\Controllers\CrewController;
 use App\Http\Controllers\PublicBookingController;
@@ -109,6 +110,11 @@ Route::post('/admin/login', [AuthController::class, 'adminLogin'])->name('admin.
 // ─── Admin / staff area ───────────────────────────────────────
 Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Sales Hub (three-panel management)
+    Route::get('/sales', [SalesManagementController::class, 'index'])->name('sales.index');
+    Route::get('/sales/quote/{id}/detail', [SalesManagementController::class, 'quoteDetail'])->name('sales.quoteDetail');
+    Route::get('/sales/order/{id}/detail', [SalesManagementController::class, 'orderDetail'])->name('sales.orderDetail');
 
     // Orders
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
