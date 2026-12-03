@@ -68,11 +68,11 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| VIP Windows — Web Routes
+| VIP Windows â Web Routes
 |--------------------------------------------------------------------------
 */
 
-// ─── Public pages ─────────────────────────────────────────────
+// âââ Public pages âââââââââââââââââââââââââââââââââââââââââââââ
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/services', [PageController::class, 'services'])->name('services');
@@ -80,7 +80,7 @@ Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
 Route::get('/service-areas', [PageController::class, 'serviceAreas'])->name('service-areas');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 
-// ─── Auth (shared login for admin + customer) ─────────────────
+// âââ Auth (shared login for admin + customer) âââââââââââââââââ
 Route::middleware('guest:vip')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -95,7 +95,7 @@ Route::middleware('auth:vip')->group(function () {
     Route::get('/messages/audio/{messageId}', [\App\Http\Controllers\Admin\MessageController::class, 'streamAudio'])->name('messages.audio');
 });
 
-// ─── Customer area ────────────────────────────────────────────
+// âââ Customer area ââââââââââââââââââââââââââââââââââââââââââââ
 Route::middleware(['auth:vip', 'customer'])->prefix('my')->name('customer.')->group(function () {
     Route::get('/', [CustomerController::class, 'dashboard'])->name('dashboard');
     Route::get('/book', [CustomerController::class, 'bookInstallation'])->name('book');
@@ -103,18 +103,13 @@ Route::middleware(['auth:vip', 'customer'])->prefix('my')->name('customer.')->gr
     Route::post('/book', [CustomerController::class, 'confirmBooking'])->name('book.confirm');
 });
 
-// ─── Admin login (no auth required) ──────────────────────────
+// âââ Admin login (no auth required) ââââââââââââââââââââââââââ
 Route::get('/admin/login', [AuthController::class, 'showAdminLogin'])->name('admin.login');
 Route::post('/admin/login', [AuthController::class, 'adminLogin'])->name('admin.login.submit');
 
-// ─── Admin / staff area ───────────────────────────────────────
+// âââ Admin / staff area âââââââââââââââââââââââââââââââââââââââ
 Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-
-    // Sales Hub (three-panel management)
-    Route::get('/sales', [SalesManagementController::class, 'index'])->name('sales.index');
-    Route::get('/sales/quote/{id}/detail', [SalesManagementController::class, 'quoteDetail'])->name('sales.quoteDetail');
-    Route::get('/sales/order/{id}/detail', [SalesManagementController::class, 'orderDetail'])->name('sales.orderDetail');
 
     // Orders
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
@@ -180,7 +175,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::put('/crews/{id}', [CrewController::class, 'update'])->name('crews.update');
     Route::delete('/crews/{id}', [CrewController::class, 'destroy'])->name('crews.destroy');
 
-    // Service Jobs (admin view — matches installer services page)
+    // Service Jobs (admin view â matches installer services page)
     Route::get('/service-jobs', [AdminServiceJobController::class, 'index'])->name('service-jobs.index');
     Route::get('/service-jobs/{id}', [AdminServiceJobController::class, 'show'])->name('service-jobs.show');
 
@@ -213,7 +208,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::put('/consultations/{id}', [ConsultationController::class, 'update'])->name('consultations.update');
     Route::delete('/consultations/{id}', [ConsultationController::class, 'destroy'])->name('consultations.destroy');
 
-    // Messages (admin ↔ installer)
+    // Messages (admin â installer)
     Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
     Route::get('/messages/unread-count', [MessageController::class, 'unreadCount'])->name('messages.unreadCount');
     Route::post('/messages/start', [MessageController::class, 'startConversation'])->name('messages.start');
@@ -302,7 +297,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::put('/settings/rates/{id}', [ServiceRateController::class, 'update'])->name('settings.rates.update');
     Route::delete('/settings/rates/{id}', [ServiceRateController::class, 'destroy'])->name('settings.rates.destroy');
 
-    // ── Master Data ──────────────────────────────────────────
+    // ââ Master Data ââââââââââââââââââââââââââââââââââââââââââ
     Route::get('/master', [MasterHubController::class, 'index'])->name('master.hub');
 
     // Series
@@ -327,7 +322,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::get('/master/series/size-limits', [SizeLimitController::class, 'index'])->name('master.series.size-limits');
     Route::put('/master/series/size-limits/{seriesId}', [SizeLimitController::class, 'update'])->name('master.series.size-limits.update');
 
-    // ── Colors ───────────────────────────────────────────────
+    // ââ Colors âââââââââââââââââââââââââââââââââââââââââââââââ
     Route::get('/master/colors/available', [AvailableColorController::class, 'index'])->name('master.colors.available');
     Route::put('/master/colors/available/{seriesId}', [AvailableColorController::class, 'update'])->name('master.colors.available.update');
 
@@ -351,7 +346,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::put('/master/colors/laminate/{id}', [LaminateColorController::class, 'update'])->name('master.colors.laminate.update');
     Route::delete('/master/colors/laminate/{id}', [LaminateColorController::class, 'destroy'])->name('master.colors.laminate.destroy');
 
-    // ── Glass ────────────────────────────────────────────────
+    // ââ Glass ââââââââââââââââââââââââââââââââââââââââââââââââ
     Route::get('/master/glass/options', [GlassOptionController::class, 'index'])->name('master.glass.options');
     Route::put('/master/glass/options', [GlassOptionController::class, 'update'])->name('master.glass.options.update');
 
@@ -370,7 +365,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::post('/master/glass/thickness/size-rules', [ThicknessController::class, 'saveSizeRule'])->name('master.glass.thickness.size-rules.save');
     Route::delete('/master/glass/thickness/size-rules/{id}', [ThicknessController::class, 'destroySizeRule'])->name('master.glass.thickness.size-rules.destroy');
 
-    // ── Profiles & Deductions ────────────────────────────────
+    // ââ Profiles & Deductions ââââââââââââââââââââââââââââââââ
     Route::get('/master/profiles', [ProfileManagerController::class, 'index'])->name('master.profiles.index');
     Route::get('/master/profiles/list', [ProfileManagerController::class, 'getProfiles'])->name('master.profiles.list');
     Route::get('/master/profiles/manipulations/{profileSetId}', [ProfileManagerController::class, 'getManipulations'])->name('master.profiles.manipulations');
@@ -387,7 +382,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::post('/master/deductions/bulk-update', [DeductionManagerController::class, 'bulkUpdate'])->name('master.deductions.bulk-update');
     Route::post('/master/deductions/panel-layout', [DeductionManagerController::class, 'panelLayout'])->name('master.deductions.panel-layout');
 
-    // ── Pricing ──────────────────────────────────────────────
+    // ââ Pricing ââââââââââââââââââââââââââââââââââââââââââââââ
     Route::get('/master/prices/matrix', [MatrixController::class, 'index'])->name('master.prices.matrix');
     Route::get('/master/prices/matrix/data', [MatrixController::class, 'getData'])->name('master.prices.matrix.data');
     Route::post('/master/prices/matrix', [MatrixController::class, 'store'])->name('master.prices.matrix.store');
@@ -399,7 +394,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::put('/master/prices/markup/{id}', [MarkupController::class, 'update'])->name('master.prices.markup.update');
     Route::delete('/master/prices/markup/{id}', [MarkupController::class, 'destroy'])->name('master.prices.markup.destroy');
 
-    // ── Grids ────────────────────────────────────────────────
+    // ââ Grids ââââââââââââââââââââââââââââââââââââââââââââââââ
     Route::get('/master/grids/types', [GridController::class, 'types'])->name('master.grids.types');
     Route::post('/master/grids/types', [GridController::class, 'storeType'])->name('master.grids.types.store');
     Route::put('/master/grids/types/{id}', [GridController::class, 'updateType'])->name('master.grids.types.update');
@@ -415,13 +410,13 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::put('/master/grids/patterns/{id}', [GridController::class, 'updatePattern'])->name('master.grids.patterns.update');
     Route::delete('/master/grids/patterns/{id}', [GridController::class, 'destroyPattern'])->name('master.grids.patterns.destroy');
 
-    // ── Frames ───────────────────────────────────────────────
+    // ââ Frames âââââââââââââââââââââââââââââââââââââââââââââââ
     Route::get('/master/frames', [FrameController::class, 'index'])->name('master.frames.index');
     Route::post('/master/frames', [FrameController::class, 'store'])->name('master.frames.store');
     Route::put('/master/frames/{id}', [FrameController::class, 'update'])->name('master.frames.update');
     Route::delete('/master/frames/{id}', [FrameController::class, 'destroy'])->name('master.frames.destroy');
 
-    // ── VIP Master ──────────────────────────────────────────
+    // ââ VIP Master ââââââââââââââââââââââââââââââââââââââââââ
     Route::get('/vip-master', [VipMasterController::class, 'index'])->name('vip-master.index');
     Route::get('/vip-master/{category}', [VipMasterController::class, 'list'])->name('vip-master.list');
     Route::post('/vip-master/{category}', [VipMasterController::class, 'store'])->name('vip-master.store');
@@ -430,7 +425,7 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::delete('/vip-master/{category}/{id}', [VipMasterController::class, 'destroy'])->name('vip-master.destroy');
     Route::post('/vip-master/{category}/reorder', [VipMasterController::class, 'reorder'])->name('vip-master.reorder');
 
-    // ── Manufacturer Integration ────────────────────────────
+    // ââ Manufacturer Integration ââââââââââââââââââââââââââââ
     Route::get('/manufacturers', [ManufacturerController::class, 'index'])->name('manufacturers.index');
     Route::post('/manufacturers/{id}/toggle', [ManufacturerController::class, 'toggle'])->name('manufacturers.toggle');
     Route::put('/manufacturers/{id}', [ManufacturerController::class, 'update'])->name('manufacturers.update');
@@ -446,11 +441,11 @@ Route::middleware(['auth:vip', 'admin'])->prefix('admin')->name('admin.')->group
     Route::post('/quotes/{id}/transmit', [QuoteTransmissionController::class, 'store'])->name('quotes.transmit.store');
 });
 
-// ─── Installer portal ────────────────────────────────────────
+// âââ Installer portal ââââââââââââââââââââââââââââââââââââââââ
 Route::middleware(['auth:vip', 'installer'])->prefix('installer')->name('installer.')->group(function () {
     Route::get('/', [InstallerDashboardController::class, 'index'])->name('dashboard');
 
-    // Quotes (full configurator — mirrors enterprise)
+    // Quotes (full configurator â mirrors enterprise)
     Route::get('/quotes', [InstallerQuoteController::class, 'index'])->name('quotes.index');
     Route::get('/quotes/create', [InstallerQuoteController::class, 'create'])->name('quotes.create');
     Route::post('/quotes', [InstallerQuoteController::class, 'store'])->name('quotes.store');
@@ -525,10 +520,10 @@ Route::middleware(['auth:vip', 'installer'])->prefix('installer')->name('install
     Route::get('/bookings', [InstallerAvailabilityController::class, 'bookings'])->name('bookings');
     Route::put('/bookings/{id}', [InstallerAvailabilityController::class, 'updateBooking'])->name('bookings.update');
 
-    // Attendance (job-based — clock in/out happens via Start Route and Complete Job)
+    // Attendance (job-based â clock in/out happens via Start Route and Complete Job)
     Route::get('/attendance', [InstallerAttendanceController::class, 'index'])->name('attendance.index');
 
-    // Messages (installer ↔ admin)
+    // Messages (installer â admin)
     Route::get('/messages', [InstallerMessageController::class, 'index'])->name('messages.index');
     Route::get('/messages/unread-count', [InstallerMessageController::class, 'unreadCount'])->name('messages.unreadCount');
     Route::post('/messages/start', [InstallerMessageController::class, 'startConversation'])->name('messages.start');
@@ -566,24 +561,24 @@ Route::middleware(['auth:vip', 'installer'])->prefix('installer')->name('install
     Route::get('/profile', [InstallerProfileController::class, 'index'])->name('profile');
     Route::put('/profile', [InstallerProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/logo', [InstallerProfileController::class, 'uploadLogo'])->name('profile.uploadLogo');
-    Route::get('/profile/logo', function () { return redirect()->route('installer.profile')->with('error', 'Logo upload failed — file may be too large. Max 2MB.'); });
+    Route::get('/profile/logo', function () { return redirect()->route('installer.profile')->with('error', 'Logo upload failed â file may be too large. Max 2MB.'); });
 });
 
-// ─── Public booking (via link from admin) ─────────────────────
+// âââ Public booking (via link from admin) âââââââââââââââââââââ
 Route::get('/book/{order}', [CalendarController::class, 'showBooking'])->name('booking.show')->where('order', '[0-9]+');
 Route::post('/book/{order}', [CalendarController::class, 'confirmBooking'])->name('booking.confirm')->where('order', '[0-9]+');
 
-// ─── Public installer booking (shareable link, no login) ─────
+// âââ Public installer booking (shareable link, no login) âââââ
 Route::get('/book/installer/{slug}', [PublicBookingController::class, 'show'])->name('public.book.installer');
 Route::get('/book/installer/{slug}/slots', [PublicBookingController::class, 'getSlots'])->name('public.book.slots');
 Route::post('/book/installer/{slug}', [PublicBookingController::class, 'confirm'])->name('public.book.confirm');
 Route::get('/book/installer/{slug}/success', [PublicBookingController::class, 'success'])->name('public.book.success');
 
-// ─── Public website booking (goes to VIP admin) ──────────────
+// âââ Public website booking (goes to VIP admin) ââââââââââââââ
 Route::get('/book-installation', [PublicBookingController::class, 'websiteBook'])->name('public.book.website');
 Route::get('/book-installation/slots', [PublicBookingController::class, 'websiteSlots'])->name('public.book.website.slots');
 Route::post('/book-installation', [PublicBookingController::class, 'websiteConfirm'])->name('public.book.website.confirm');
 Route::get('/book-installation/success', [PublicBookingController::class, 'websiteSuccess'])->name('public.book.website.success');
 
-// ─── Public consultation request ─────────────────────────────
+// âââ Public consultation request âââââââââââââââââââââââââââââ
 Route::post('/consultation-request', [ConsultationController::class, 'publicRequest'])->name('consultation.request');
